@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te amo 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Arial', sans-serif;
+    background: black;
+    color: white;
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
+  .container {
+    position: relative;
+    text-align: center;
+    padding-top: 50px;
+  }
+  h1 {
+    font-size: 3em;
+    margin-bottom: 50px;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+  }
+  .slide {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    width: 90%;
+  }
+  .slide img {
+    width: 100%;
+    border-radius: 15px;
+  }
+  .caption {
+    font-size: 1.5em;
+    margin-top: 20px;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+  <h1>Te amo 💖</h1>
+
+  <div class="slide">
+    <img src="https://postimg.cc/5XYfWJ57" alt="">
+    <p class="caption">Aquí empezó todo, cuando salimos del grupo para hablar en privado 💌</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/NK92JWKG" alt="">
+    <p class="caption">Aquí me hiciste un pastel en Roblox y me diste unas flores amarillas 🌼 ese momento fue especial y hermoso.</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/Nyxsp47z" alt="">
+    <p class="caption">Recuerdo que aquí nos rechazamos mutuamente XDDD y quién diría que terminaríamos enamorados 💞</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/kB8dTs78" alt="">
+    <p class="caption">Te amo demasiado, muchísimo, y estoy muy orgullosa de ti 💗 eres el mejor novio del mundo.</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/LgL03yjT" alt="">
+    <p class="caption">Gracias por cada mensaje, cada sonrisa, cada momento juntos 💕</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/QHjqzx3J" alt="">
+    <p class="caption">Eres mi persona favorita en el universo 🌠</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/gwWDCfng" alt="">
+    <p class="caption">Contigo aprendí lo que es amar de verdad 🌙</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/fJYSGkX1" alt="">
+    <p class="caption">Eres mi razón para sonreír cada día 💖</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/pm4G3bkm" alt="">
+    <p class="caption">Mi vida es más bonita desde que llegaste tú 🌸</p>
+  </div>
+  <div class="slide">
+    <img src="https://postimg.cc/9DywHsjk" alt="">
+    <p class="caption">Te amo mucho con todo mi corazón, gracias por llegar a mi vida 💞</p>
+  </div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Animación de estrellas
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  const stars = [];
+  for(let i=0;i<200;i++){
+    stars.push({x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.2, d: Math.random()*0.5});
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='white';
+    ctx.beginPath();
+    for(let i=0;i<stars.length;i++){
+      let s = stars[i];
+      ctx.moveTo(s.x,s.y);
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2,true);
+    }
+    ctx.fill();
+    move();
+  }
+
+  let angle=0;
+  function move(){
+    angle+=0.01;
+    for(let i=0;i<stars.length;i++){
+      let s = stars[i];
+      s.y+=Math.cos(angle+s.d)+0.5;
+      s.x+=Math.sin(angle)*2;
+      if(s.x>w) s.x=0;
+      if(s.x<0) s.x=w;
+      if(s.y>h) s.y=0;
+    }
+  }
+
+  setInterval(draw,30);
+
+  // Slideshow con fundido suave
+  let slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(index){
+    slides.forEach((slide,i)=>{
+      slide.style.opacity = (i===index) ? 1 : 0;
+    });
+  }
+
+  showSlide(current);
+  setInterval(()=>{
+    current = (current+1) % slides.length;
+    showSlide(current);
+  }, 4000); // cada slide dura 4 segundos
+
+</script>
+
+</body>
+</html>
